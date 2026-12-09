@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-155511-6FB5-GutkinOrthostochasticDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal B_n$ be the set of real $n\\times n$ bistochastic matrices. Let $d_{\\min}(n)$ be the least dimension $d$ such that every matrix in $\\mathcal B_n$ is $d$-orthostochastic. Does there exist a natural number $n_0$ such that\n\n$$\n2\\le d_{\\min}(n)\\le 3\\qquad\\text{for every }n\\ge n_0\\,?\n$$",
+          "title": "Gutkin’s Conjecture 1 on the eventual bound for orthostochastic dimension",
+          "value": "The conjecture asks whether three real internal dimensions suffice to realize every bistochastic matrix by squared norms of vectors with orthonormal rows and columns, uniformly over all sufficiently large matrix orders."
+        },
+        "zh": {
+          "statement": "设 $\\mathcal B_n$ 为所有实 $n\\times n$ 双随机矩阵的集合，$d_{\\min}(n)$ 为使 $\\mathcal B_n$ 中每个矩阵都是 $d$-正交随机矩阵的最小维数 $d$。是否存在自然数 $n_0$，使得\n\n$$\n2\\le d_{\\min}(n)\\le 3\\qquad\\text{对每个 }n\\ge n_0\\text{ 都成立？}\n$$",
+          "title": "Gutkin 猜想 1：正交随机维数在充分大阶数下的界",
+          "value": "该猜想检验三维实向量能否在充分大的各个矩阵阶数下，统一实现所有双随机矩阵。实现时，矩阵元素是向量的平方范数，向量组成的行与列分别满足正交归一条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eugene Gutkin"
+        ],
+        "locator": "arXiv:1301.2537v1, Section 5, Conjecture 1, p. 10. Section 2, equations (1) and (2), p. 3, and Definition 1 and equation (4), p. 4.",
+        "path": "README.md",
+        "prior_credit": "Eugene Gutkin posed Conjecture 1 in the 2013 preprint. The cited TrureTuring theorem refutes the full eventual bound for real vector lifts satisfying the squared norm condition and both orthogonality equations.",
+        "revision": "3cbb2ffcb29bcc26749db30fbde4a895c50a1fbb",
+        "sha256": "f712f8a80523972ffbd7fc1fad126b88eb1f790b8f1694d9b7362585f9116b25"
+      },
+      "state": "preparing",
+      "target_digest": "3fe2a3c1e1ce2a58812ebda66fc04fad0359f3ebf6d6d0860a07b25ea64bf3fa"
+    }
+  }
 }
