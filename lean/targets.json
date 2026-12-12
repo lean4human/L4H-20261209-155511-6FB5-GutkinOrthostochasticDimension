@@ -24,6 +24,30 @@
           "value": "该猜想询问，对每个充分大的矩阵阶数，实现该阶所有双随机矩阵所需的最小实内部维数是否始终介于二和三之间，含两个端点。提升取实向量的平方范数，并同时满足两组正交方程。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero entries are allowed and both equations include equal indices. Raising the eventual threshold past zero or one leaves the conjecture unchanged.",
+        "correspondence": {
+          "conclusion": "Some natural threshold works for every order at or above it. At each such order the least dimension covering every bistochastic matrix lies between two and three, inclusive.",
+          "correspondence": "Finite index types relabel the source indices and the Euclidean coordinate space gives the real internal dimension. With row and column matched in both arrays, the source's crossed index convention can exchange the two orthogonality equations. Lean retains both and uses a conditional one or zero for the Kronecker delta.",
+          "definitions": "Section Two, pages three and four supplies bistochasticity, the two orthogonality equations, the squared norm map and Definition One. The real instance is used throughout.",
+          "hypotheses": "Matrices are square and real, their entries are nonnegative, and all row and column sums are one. The lift witnesses satisfy the two equations simultaneously.",
+          "reviewer": "site-review-Cdynnv8WVx5Z0usWUavdw1D3BURLuu_sWhn0Iafuozw",
+          "scope": "The target states the entire real Conjecture One with a free threshold. The adjacent classification questions, discussion of fields and parity, and suggested threshold of three are accounted for at their own source locations.",
+          "source_statement": "Eugene Gutkin, arXiv version one, Section Five, page ten, Conjecture One. The first sentence defines the minimum and the remainder asserts the eventual two-sided bound."
+        },
+        "dependencies": "Mathlib supplies the Euclidean space, finite sums, doubly stochastic matrices and natural-number infimum. The lift directly imposes both equations in the source definition of Iso.",
+        "domains": "Natural numbers index matrix order, internal dimension and the threshold. Matrices have real entries and their lifts have real Euclidean vector entries.",
+        "evidence": {
+          "audit_sha256": "4d38eca702f9fe747962ad9a59ec0a8da0e83d0f3003f7dc298b41aa6b10e8e3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d3c3008b7a54f5fcaf8bff6171ef3fbf9a96faa73d316d8d4837ad5315bb28ed"
+        },
+        "nonvacuity": "The identity is bistochastic at every positive order. The dossier records a common finite dimension for each positive order by allocating one orthogonal coordinate per matrix entry, which makes the defining set of dimensions nonempty under both equations.",
+        "preparer": "site-publication-84fa36c5c7f609df918de1c95f3f4d1a2a629ea9",
+        "reviewer": "site-review-Cdynnv8WVx5Z0usWUavdw1D3BURLuu_sWhn0Iafuozw",
+        "source_sha256": "3719bfdaef45aa80c37bc324c8e67f1ad696d17b2c4778070efccedf23fd35a2",
+        "target_digest": "3fe2a3c1e1ce2a58812ebda66fc04fad0359f3ebf6d6d0860a07b25ea64bf3fa"
+      },
       "source": {
         "authors": [
           "Eugene Gutkin"
@@ -34,7 +58,7 @@
         "revision": "84fa36c5c7f609df918de1c95f3f4d1a2a629ea9",
         "sha256": "3719bfdaef45aa80c37bc324c8e67f1ad696d17b2c4778070efccedf23fd35a2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3fe2a3c1e1ce2a58812ebda66fc04fad0359f3ebf6d6d0860a07b25ea64bf3fa"
     }
   }
