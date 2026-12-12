@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A real square matrix $P$ is bistochastic if its entries are nonnegative and each row and column sums to one.",
+      "id": "bistochastic-domain",
+      "lean_fragment": "P ∈ doublyStochastic ℝ (Fin n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exist vectors $v_{rc}\\in\\mathbb R^d$ such that $P_{rc}=\\lVert v_{rc}\\rVert^2$ for every row $r$ and column $c$.",
+      "id": "squared-norm-real-vectors",
+      "lean_fragment": "    (V : Fin n → Fin n → EuclideanSpace ℝ (Fin d)) : Prop :=\n  (∀ r c, ‖V r c‖ ^ 2 = P r c) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{i=1}^n\\langle v_{ji},v_{ki}\\rangle=\\delta_{jk},\\qquad",
+      "id": "row-orthogonality",
+      "lean_fragment": "(∀ j k, ∑ c, ⟪V j c, V k c⟫ = if j = k then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{i=1}^n\\langle v_{ij},v_{ik}\\rangle=\\delta_{jk}.",
+      "id": "column-orthogonality",
+      "lean_fragment": "(∀ j k, ∑ r, ⟪V r j, V r k⟫ = if j = k then 1 else 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$d$-orthostochastic if it is bistochastic and there exist vectors $v_{rc}\\in\\mathbb R^d$ such that $P_{rc}=\\lVert v_{rc}\\rVert^2$ for every row $r$ and column $c$. The vectors must satisfy both of Gutkin's orthogonality equations.",
+      "id": "one-lift-per-matrix",
+      "lean_fragment": "  P ∈ doublyStochastic ℝ (Fin n) ∧\n    ∃ V : Fin n → Fin n → EuclideanSpace ℝ (Fin d),\n      GutkinOrthostochasticDimension.IsGutkinLift P V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal B_n$ be the set of real $n\\times n$ bistochastic matrices. Let $d_{\\min}(n)$ be the least dimension $d$ such that every matrix in $\\mathcal B_n$ is $d$-orthostochastic.",
+      "id": "universal-least-dimension",
+      "lean_fragment": "  sInf {d : ℕ | ∀ P ∈ doublyStochastic ℝ (Fin n),\n    GutkinOrthostochasticDimension.IsOrthostochasticOfDim d P}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a natural number $n_0$ such that\n\n$$\n2\\le d_{\\min}(n)\\le 3\\qquad\\text{for every }n\\ge n_0\\,?\n$$",
+      "id": "eventual-two-sided-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ n₀ : ℕ, ∀ n ≥ n₀,\n    2 ≤ GutkinOrthostochasticDimension.dMin n ∧ GutkinOrthostochasticDimension.dMin n ≤ 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-84fa36c5c7f609df918de1c95f3f4d1a2a629ea9",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses full coverage at each fixed order using squared norms and both orthogonality equations for a single lift of each matrix. It states both bounds with one threshold for all larger orders, including the threshold itself.",
+      "credit": "Eugene Gutkin posed Conjecture One in his January 2013 preprint. The cited Trureturing Lean theorem refutes the whole conjecture using star-shaped bistochastic matrices at arbitrarily large orders.",
+      "motivation": "Gutkin models transitions with vector amplitudes to allow internal degrees of freedom. For real vectors he asks whether the least dimension that covers every bistochastic matrix of a given order lies between two and three, inclusive, at all sufficiently large orders.",
+      "statement": "Let $\\mathcal B_n$ be the set of real $n\\times n$ bistochastic matrices. Let $d_{\\min}(n)$ be the least dimension $d$ such that every matrix in $\\mathcal B_n$ is $d$-orthostochastic. Does there exist a natural number $n_0$ such that\n\n$$\n2\\le d_{\\min}(n)\\le 3\\qquad\\text{for every }n\\ge n_0\\,?\n$$",
+      "title": "Gutkin’s Conjecture 1 on the eventual bound for orthostochastic dimension"
+    },
+    "zh": {
+      "contribution": "Lean 目标要求同一矩阵的一个实向量提升同时满足逐项平方范数条件和两组正交方程。目标量化一个统一阈值，要求达到或超过阈值的每个阶数都满足两个界。",
+      "credit": "Eugene Gutkin 在二〇一三年一月的预印本中提出猜想一。所引 Trureturing 的 Lean 定理利用任意大阶数的星形双随机矩阵，否证完整猜想。",
+      "motivation": "Gutkin 用向量跃迁振幅描述状态的内部自由度。他询问在实数情形，对每个充分大的矩阵阶数，实现该阶全部双随机矩阵所需的最小内部维数是否介于二和三之间，含两个端点。",
+      "statement": "设 $\\mathcal B_n$ 为所有实 $n\\times n$ 双随机矩阵的集合，$d_{\\min}(n)$ 为使 $\\mathcal B_n$ 中每个矩阵都是 $d$-正交随机矩阵的最小维数 $d$。是否存在自然数 $n_0$，使得\n\n$$\n2\\le d_{\\min}(n)\\le 3\\qquad\\text{对每个 }n\\ge n_0\\text{ 都成立？}\n$$",
+      "title": "Gutkin 猜想 1：正交随机维数在充分大阶数下的界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-155511-6FB5-GutkinOrthostochasticDimension",
+  "review_scope": {
+    "boundary_cases": "Zero entries are allowed and both equations include equal indices. Raising the eventual threshold past zero or one leaves the conjecture unchanged.",
+    "correspondence": {
+      "conclusion": "Some natural threshold works for every order at or above it. At each such order the least dimension covering every bistochastic matrix lies between two and three, inclusive.",
+      "correspondence": "Finite index types relabel the source indices and the Euclidean coordinate space gives the real internal dimension. With row and column matched in both arrays, the source's crossed index convention can exchange the two orthogonality equations. Lean retains both and uses a conditional one or zero for the Kronecker delta.",
+      "definitions": "Section Two, pages three and four supplies bistochasticity, the two orthogonality equations, the squared norm map and Definition One. The real instance is used throughout.",
+      "hypotheses": "Matrices are square and real, their entries are nonnegative, and all row and column sums are one. The lift witnesses satisfy the two equations simultaneously.",
+      "reviewer": "site-review-Cdynnv8WVx5Z0usWUavdw1D3BURLuu_sWhn0Iafuozw",
+      "scope": "The target states the entire real Conjecture One with a free threshold. The adjacent classification questions, discussion of fields and parity, and suggested threshold of three are accounted for at their own source locations.",
+      "source_statement": "Eugene Gutkin, arXiv version one, Section Five, page ten, Conjecture One. The first sentence defines the minimum and the remainder asserts the eventual two-sided bound."
+    },
+    "dependencies": "Mathlib supplies the Euclidean space, finite sums, doubly stochastic matrices and natural-number infimum. The lift directly imposes both equations in the source definition of Iso.",
+    "domains": "Natural numbers index matrix order, internal dimension and the threshold. Matrices have real entries and their lifts have real Euclidean vector entries.",
+    "nonvacuity": "The identity is bistochastic at every positive order. The dossier records a common finite dimension for each positive order by allocating one orthogonal coordinate per matrix entry, which makes the defining set of dimensions nonempty under both equations.",
+    "preparer": "site-publication-84fa36c5c7f609df918de1c95f3f4d1a2a629ea9",
+    "reviewer": "site-review-Cdynnv8WVx5Z0usWUavdw1D3BURLuu_sWhn0Iafuozw",
+    "source_sha256": "3719bfdaef45aa80c37bc324c8e67f1ad696d17b2c4778070efccedf23fd35a2",
+    "target_digest": "3fe2a3c1e1ce2a58812ebda66fc04fad0359f3ebf6d6d0860a07b25ea64bf3fa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eugene Gutkin"
+    ],
+    "locator": "arXiv:1301.2537v1, Section 5, Conjecture 1, p. 10. Section 2, equations (1) and (2), p. 3, and Definition 1 and equation (4), p. 4.",
+    "path": "README.md",
+    "prior_credit": "Eugene Gutkin posed Conjecture 1 in the 2013 preprint. The cited TrureTuring theorem refutes the full eventual bound for real vector lifts satisfying the squared norm condition and both orthogonality equations.",
+    "revision": "84fa36c5c7f609df918de1c95f3f4d1a2a629ea9",
+    "sha256": "3719bfdaef45aa80c37bc324c8e67f1ad696d17b2c4778070efccedf23fd35a2"
+  },
+  "source_digest": "3719bfdaef45aa80c37bc324c8e67f1ad696d17b2c4778070efccedf23fd35a2",
+  "sources": {
+    "README.md": {
+      "sha256": "3719bfdaef45aa80c37bc324c8e67f1ad696d17b2c4778070efccedf23fd35a2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.DoublyStochasticMatrix\n\nopen Matrix Finset\nopen scoped RealInnerProductSpace\n\n/-- Gutkin's squared norm equation and both orthogonality equations. -/\ndef GutkinOrthostochasticDimension.IsGutkinLift {n d : ℕ} (P : Matrix (Fin n) (Fin n) ℝ)\n    (V : Fin n → Fin n → EuclideanSpace ℝ (Fin d)) : Prop :=\n  (∀ r c, ‖V r c‖ ^ 2 = P r c) ∧\n  (∀ j k, ∑ r, ⟪V r j, V r k⟫ = if j = k then 1 else 0) ∧\n  (∀ j k, ∑ c, ⟪V j c, V k c⟫ = if j = k then 1 else 0)\n\n/-- Orthostochasticity for real vectors of internal dimension `d`. -/\ndef GutkinOrthostochasticDimension.IsOrthostochasticOfDim {n : ℕ}\n    (d : ℕ) (P : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  P ∈ doublyStochastic ℝ (Fin n) ∧\n    ∃ V : Fin n → Fin n → EuclideanSpace ℝ (Fin d),\n      GutkinOrthostochasticDimension.IsGutkinLift P V\n\n/-- The least dimension that admits a lift of every bistochastic matrix of order `n`. -/\nnoncomputable def GutkinOrthostochasticDimension.dMin (n : ℕ) : ℕ :=\n  sInf {d : ℕ | ∀ P ∈ doublyStochastic ℝ (Fin n),\n    GutkinOrthostochasticDimension.IsOrthostochasticOfDim d P}\n\n/-- Gutkin's Conjecture 1 (arXiv:1301.2537v1, p. 10). -/\ndef wishpool_target_prop : Prop :=\n  ∃ n₀ : ℕ, ∀ n ≥ n₀,\n    2 ≤ GutkinOrthostochasticDimension.dMin n ∧ GutkinOrthostochasticDimension.dMin n ≤ 3\n",
+    "state": "preparing",
+    "target_digest": "3fe2a3c1e1ce2a58812ebda66fc04fad0359f3ebf6d6d0860a07b25ea64bf3fa"
+  },
+  "target_id": "proposition"
+}

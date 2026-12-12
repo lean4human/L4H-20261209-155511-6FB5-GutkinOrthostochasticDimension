@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An entry may be zero or one. Neither strict positivity nor symmetry is a hypothesis, so boundary matrices are included.",
+      "clause": "bistochastic-domain",
+      "conclusion": "The Lean membership condition encodes exactly the domain of Gutkin's squared norm map in the real case.",
+      "definitions": "Mathlib's doubly stochastic predicate on real matrices imposes entrywise nonnegativity and normalizes all row and column sums to one.",
+      "dependencies": "The predicate comes from Mathlib's doubly stochastic matrix module and agrees with Gutkin's Section 2 definition.",
+      "hypotheses": "The candidate matrix is real and square. Bistochasticity is required both in the lift predicate and in the universal dimension condition.",
+      "nonvacuity": "The identity matrix is bistochastic at each positive order, so the matrix domain is inhabited.",
+      "quantifiers": "The row, column and entry tests range over every index of the same square matrix.",
+      "scope_and_credit": "This domain is the set of real bistochastic matrices in Gutkin's Section 2. The later counterexample does not restrict the domain to its own support pattern.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries force zero witness vectors. Passing from one-based indices to finite types starting at zero simply relabels coordinates.",
+      "clause": "squared-norm-real-vectors",
+      "conclusion": "The Lean equality has the norm on the left. This is the component equation for the squared norm map in equation four.",
+      "definitions": "EuclideanSpace over the real numbers with a finite coordinate set of size d is the real internal space. The square of its norm is the diagonal inner product.",
+      "dependencies": "The norm and inner product are the Euclidean ones from Mathlib. The property is exactly the real specialization of Gutkin's equation four.",
+      "hypotheses": "The entry equality is required for every index pair, including positions where the bistochastic matrix has a zero entry.",
+      "nonvacuity": "For an identity matrix at positive order, one-dimensional unit vectors on the diagonal and zero vectors elsewhere meet the equality and both orthogonality equations.",
+      "quantifiers": "For every pair of row and column indices the same witness array supplies the corresponding real vector.",
+      "scope_and_credit": "The manuscript labels both arrays by row and column. In the source's opposite index positions for the two arrays, transposing the witness exchanges the two retained equations and preserves the range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal requirement survives at order one. At order zero, there are no pairs of row indices to test.",
+      "clause": "row-orthogonality",
+      "conclusion": "In the manuscript's row-first convention the sum compares two full rows. The diagonal sum is one and the off-diagonal sum is zero.",
+      "definitions": "The real Euclidean inner product is summed over corresponding row entries. The conditional implements the Kronecker delta.",
+      "dependencies": "The finite sum and real inner product come from Mathlib. This conjunct is imposed directly in the definition of a lift.",
+      "hypotheses": "This equality holds for the same witness as the norm and column equations, for equal and for distinct row indices.",
+      "nonvacuity": "The row condition is satisfiable, for example by the diagonal witness for the identity matrix at positive order.",
+      "quantifiers": "Every ordered pair of row indices is tested, and the inner products are summed over the full range of column indices.",
+      "scope_and_credit": "The two equations listed by Gutkin for Iso are retained together. Transposing the lift exchanges their row and column roles under the crossed indexing of the source norm map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With just one column the equality still requires unit squared norm. With zero columns the pairwise condition is vacuous.",
+      "clause": "column-orthogonality",
+      "conclusion": "In the manuscript's row-first convention the sum compares two full columns. The diagonal sum is one and the off-diagonal sum is zero.",
+      "definitions": "The real Euclidean inner product is summed over corresponding column entries. The conditional implements the Kronecker delta.",
+      "dependencies": "This conjunct uses the Mathlib finite sum and Euclidean inner product. Its role is independent of Lemma One's claimed equivalence.",
+      "hypotheses": "The same vector array must satisfy this equality and the row equation as well as the pointwise squared norm condition.",
+      "nonvacuity": "A diagonal array of unit vectors gives both orthogonality equations for the identity matrix at every positive order.",
+      "quantifiers": "Every ordered pair of column indices is tested, and the inner products are summed over the full range of row indices.",
+      "scope_and_credit": "The two equations listed by Gutkin for Iso are retained together. The fixed refutation uses this column condition in the notation of the Lean target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every positive-order witness uses a common internal dimension. The zero-dimensional Euclidean space cannot realize the diagonal normalization at positive order.",
+      "clause": "one-lift-per-matrix",
+      "conclusion": "The conjunction identifies exactly Gutkin's real instance of Definition One with the literal two-equation reading of Iso.",
+      "definitions": "A matrix is dimension-d orthostochastic when it is bistochastic and is the squared norm image of an array satisfying both equations.",
+      "dependencies": "The Lean predicate invokes IsGutkinLift, so all three constraints apply to the single quantified array.",
+      "hypotheses": "The matrix lies in the real bistochastic domain. Every component of the witness lies in the same real dimension.",
+      "nonvacuity": "The identity matrix provides a witness at positive order and dimension one. The dossier records a common dimension with witnesses for the whole bistochastic domain.",
+      "quantifiers": "At each order and internal dimension, each individual matrix is tested for the existence of one complete witness array.",
+      "scope_and_credit": "The witness is Gutkin's vector-valued lift from Section 2. The manuscript retains its original real field and both of the displayed equations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At positive order the dossier uses one orthogonal direction per matrix entry to supply a finite common dimension. At order zero the conditions over indices are empty.",
+      "clause": "universal-least-dimension",
+      "conclusion": "This natural-number infimum encodes Gutkin's least dimension with equality between the lift image and the full bistochastic set.",
+      "definitions": "The defining set consists of all natural dimensions admitting every matrix in the bistochastic domain. Its infimum is its minimum when inhabited.",
+      "dependencies": "The definition uses the natural-number infimum and the two-equation lift predicate. The source's smaller proposed dimension is unnecessary for the minimum to exist.",
+      "hypotheses": "The definition tests the whole bistochastic set for each dimension. Since the lift predicate includes bistochasticity, universal coverage is equivalent to the source's set equality.",
+      "nonvacuity": "The identity supplies an element of the matrix domain. The dossier's separate-coordinate construction supplies a common admissible dimension for every positive order.",
+      "quantifiers": "For each fixed order, the candidate dimension is shared by all bistochastic matrices. A lift may depend on the matrix.",
+      "scope_and_credit": "The opening sentence of Section 5, Conjecture One defines this minimum for the real case. Comparison with the complex or quaternion cases is outside that conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Quantification over natural numbers permits zero as a threshold. The eventual statement is equivalent if the threshold is required to be positive, since it can be increased.",
+      "clause": "eventual-two-sided-bound",
+      "conclusion": "The target asserts exactly the two inclusive bounds in Gutkin's positive conjecture. The registered downstream proof proves its negation.",
+      "definitions": "The quantity bounded between two and three is the least common internal dimension for all real bistochastic matrices of that order.",
+      "dependencies": "The claim depends on dMin, whose domain and witnesses are audited above. The statement requires no appeal to the refutation or the earlier equivalence lemma.",
+      "hypotheses": "The order must be at or above the proposed threshold. The matrix domain used to define the minimum includes every real bistochastic matrix of that order.",
+      "nonvacuity": "For any proposed threshold, there are orders at or above it. The fixed result chooses the maximum of that threshold and five to obtain a contradiction.",
+      "quantifiers": "One natural threshold is chosen first. Both inequalities must hold at every natural matrix order at or above that threshold.",
+      "scope_and_credit": "Eugene Gutkin posed the positive conjecture in Section 5. Trureturing's fixed result negates it with its lower bound, upper bound and threshold quantifiers intact.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d3c3008b7a54f5fcaf8bff6171ef3fbf9a96faa73d316d8d4837ad5315bb28ed",
+  "repository": "lean4human/L4H-20261209-155511-6FB5-GutkinOrthostochasticDimension",
+  "reviewer_operation": "site-review-Cdynnv8WVx5Z0usWUavdw1D3BURLuu_sWhn0Iafuozw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Five, Conjecture One fixes the least real dimension that covers the entire bistochastic set at a given order. It then quantifies one threshold, every order at or above it, and the two inclusive bounds. The seven audit clauses account for the quantifiers and for the Section Two definitions they depend on, including the squared norm map and both orthogonality equations for a single lift. The classifications, the general-field discussion, and the parity and threshold remarks are recorded at their separate source locations.",
+  "source_digest": "3719bfdaef45aa80c37bc324c8e67f1ad696d17b2c4778070efccedf23fd35a2",
+  "target_id": "proposition"
+}
